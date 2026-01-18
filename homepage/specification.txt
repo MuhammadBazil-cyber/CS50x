@@ -1,0 +1,43 @@
+Tags used:
+
+header
+footer
+p
+nav
+main
+section
+hr
+br
+h3
+h2
+ul
+li
+a
+div
+
+Javascript usage:
+
+used for an alert when h1 of header is clicked and for
+a funny flash when Bazil Programmer ! heading is pressed,
+together with a cute message, used event listners, on click, innerHTML
+functions.
+
+CSS properties:
+
+list-style
+display
+gap
+font-weight
+align-items
+justify-content
+background-color
+border-radius
+font-family
+font-style
+font-weight
+text-align
+
+bootstrap implementation:
+
+Heroes, Cover, and Footers used. Copy pasted code from
+bootstraps developer options inspect feature.

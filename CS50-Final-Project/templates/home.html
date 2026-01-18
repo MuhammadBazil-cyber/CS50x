@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial App</title>
+</head>
+<body>
+    <h1>Welcome to the Home Page</h1>
+    <p>You are successfully logged in!</p>
+    <form action="/add_income" method="post">
+        <h2>Add Income</h2>
+        <ul>
+            <li> <input type="text" name="income_source" placeholder="Income source" /> <br>
+            <input type="number" name="amount" placeholder="Amount in USD $" /></li>
+            <li>
+                <!-- <button type="button" class="ADD">Add another source</button>  -->
+                <button type="submit" class="ADD_INCOME">Add Income</button>
+            </li>
+            <li><strong>Income Sources:</strong></li>
+            {% for income in income_sources %}
+            <li>
+                <p>Source: {{ income.source }}</p>
+                <p>Amount: ${{ income.s_amount }}</p>
+            </li>
+            {% endfor %}
+            <li><strong>Total Income: ${{ total_income }}</strong></li>
+        </ul>
+    </form>
+    <form action="/clearincome_buffer" method="post">
+        <button type="submit" class="CLEAR_BUFFER">Clear All Income Entries</button>
+    </form>
+
+    <form action="/add_expense" method="post">
+        <h2>Add Expense</h2>
+        <ul>
+            <li>
+                <input type="text" name="expense_source" placeholder="Expense source" />
+                <input type="number" name="expense_amount" placeholder="Amount in USD $" />
+            </li>
+            <li>
+                <button type="submit" class="ADD_EXPENSE">Add Expense</button>
+            </li>
+            <li><strong>Expense Sources:</strong></li>
+            {% for expense in expense_sources %}
+            <li>
+                <p>Source: {{ expense.source }}</p>
+                <p>Amount: ${{ expense.s_amount }}</p>
+            </li>
+            {% endfor %}
+            <li><strong>Total Expenses: ${{ total_expenses }}</strong></li>
+        </ul>
+    </form>
+    <form action="/clearexpense_buffer" method="post">
+        <button type="submit" class="CLEAR_BUFFER">Clear All Expense Entries</button>
+    </form>
+
+    <div>
+        <h2>Final Remaining Amount</h2>
+        <p>Your final amount after expenses is: ${{ total_income|int - total_expenses|int }}</p>
+    </div>
+        <a href="/logout">Logout</a>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <script>
+document.querySelector('.ADD').onclick = function() {
+    // this is for first adding income list, being a parent element of button and li into a variable
+    const incomelist = document.querySelector('ul');
+    // creating an li tag for new income entry
+    const newIncome = document.createElement('li');
+    // inserting the input fields into the new li tag
+    newIncome.innerHTML = '<input type="text" placeholder="Income source" /> <br> <input type="number" placeholder="Amount" />';
+    const addButton = document.querySelector('.ADD');
+    // inserting the new income entry before the add button's parent element (li)
+    // .parentElement. means the li tag that holds the add button
+    incomelist.insertBefore(newIncome, addButton.parentElement);
+};
+ // Add your JavaScript code here for handling income addition
+</script> -->

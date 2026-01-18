@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History !
+{% endblock %}
+
+{% block main %}
+    <h1>History !</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Buy/Sell</th>
+                <th>Symbol</th>
+                <th>No. of Shares</th>
+                <th>Price of transaction</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for history in history %}
+                <tr>
+                    <td>{{ history.type }}</td>
+                    <td>{{ history.symbol }}</td>
+                    <td>{{ history.shares }}</td>
+                    <td>{{ history.price | usd }}</td>
+                    <td>{{ history.timestamp }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
